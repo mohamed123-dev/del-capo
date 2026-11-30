@@ -241,3 +241,10 @@ footer { background: #1b1512; }
   .bar nav { flex: 0 0 100%; justify-content: center; gap: clamp(.55rem, 3vw, 1.1rem); }
   .bar nav a { padding-block: .3rem; white-space: nowrap; }
 }
+
+.dish-link { display: block; text-decoration: none; }
+.dish-link:hover h3, .dish-link:focus-visible h3 { color: #914622; }
+.dish:focus-within { animation: none; }
+.menu-category:target > summary { color: #914622; }
+.menu-subheading { margin: .7rem .125rem .25rem; font-size: 1.15rem; }
+.pizza-source { margin: 0 .125rem 1rem; }
