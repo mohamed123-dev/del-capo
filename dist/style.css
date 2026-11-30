@@ -270,3 +270,32 @@ footer { background: #1b1512; }
     .dish-link:hover img { scale: 1.07; }
   }
 }
+
+.reviews {
+  background: var(--cream);
+  color: var(--ink);
+  padding: clamp(60px, 8vw, 105px) 0;
+}
+.reviews .label { color: #914622; }
+.review-grid {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.review-grid li {
+  background: var(--paper);
+  border: 1px solid #9b592b4d;
+  border-radius: 1rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+.review-author { color: #5a453a; margin-bottom: 0; }
+.review-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
+
+@media (max-width: 570px) {
+  .review-grid { grid-template-columns: 1fr; }
+  .bar nav { flex-wrap: wrap; }
+  html { scroll-padding-top: 9rem; }
+}
