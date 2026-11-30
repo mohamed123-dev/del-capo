@@ -247,7 +247,6 @@ footer { background: #1b1512; }
 .dish:focus-within { animation: none; }
 .menu-category:target > summary { color: #914622; }
 .menu-subheading { margin: .7rem .125rem .25rem; font-size: 1.15rem; }
-.pizza-source { margin: 0 .125rem 1rem; }
 
 @media (prefers-reduced-motion: no-preference) {
   .dish-link .dish-photo {
@@ -335,4 +334,26 @@ footer { background: #1b1512; }
 @media (max-width: 570px) {
   .bar nav { flex-wrap: wrap; }
   html { scroll-padding-top: 9rem; }
+}
+
+.reviews-more > summary {
+  width: fit-content;
+  padding: .55rem 0;
+  color: #783a20;
+  font-weight: 700;
+  cursor: pointer;
+}
+.reviews-more > summary:hover { text-decoration: underline; }
+.reviews-more .review-grid { margin-top: .75rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reviews-content > .review-grid li {
+      animation: scroll-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+  .reviews-more[open] li { animation: scroll-reveal .45s ease-out both; }
+  .reviews-more[open] li + li { animation-delay: .11s; }
 }
