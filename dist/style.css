@@ -248,3 +248,25 @@ footer { background: #1b1512; }
 .menu-category:target > summary { color: #914622; }
 .menu-subheading { margin: .7rem .125rem .25rem; font-size: 1.15rem; }
 .pizza-source { margin: 0 .125rem 1rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .dish-link .dish-photo {
+    transition: translate .35s ease, box-shadow .35s ease;
+  }
+  .dish-link img {
+    transition: scale .55s cubic-bezier(.2, .65, .3, 1);
+  }
+  .dish-link:focus-visible .dish-photo {
+    translate: 0 -.3rem;
+    box-shadow: 0 .7rem 1.4rem #2b1b162a;
+  }
+  .dish-link:focus-visible img { scale: 1.07; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .dish-link:hover .dish-photo {
+      translate: 0 -.3rem;
+      box-shadow: 0 .7rem 1.4rem #2b1b162a;
+    }
+    .dish-link:hover img { scale: 1.07; }
+  }
+}
