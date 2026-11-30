@@ -276,26 +276,63 @@ footer { background: #1b1512; }
   color: var(--ink);
   padding: clamp(60px, 8vw, 105px) 0;
 }
-.reviews .label { color: #914622; }
-.review-grid {
-  list-style: none;
-  padding: 0;
-  margin: 2rem 0 1.5rem;
+.reviews-layout {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  gap: clamp(1.25rem, 4vw, 4rem);
+  align-items: center;
 }
+.reviews-score {
+  padding: clamp(1.6rem, 5vw, 4rem);
+  background: radial-gradient(ellipse at 95% 0%, #663522, transparent 70%), #281a15;
+  color: var(--cream);
+  border-radius: 4rem .75rem .75rem .75rem;
+}
+.reviews-score h2 { font-size: clamp(2.35rem, 5.1vw, 4.75rem); }
+.reviews-rating { margin: 1.5rem 0 0; display: flex; align-items: baseline; gap: .5rem; }
+.reviews-rating strong { font: 600 clamp(3rem, 6vw, 5rem)/1 var(--serif); }
+.reviews-stars {
+  display: table;
+  position: relative;
+  margin: .5rem 0 1.45rem;
+  white-space: nowrap;
+  font: 1.5rem/1.2 Georgia, serif;
+  letter-spacing: .12em;
+  color: #ab8e7f;
+}
+.reviews-stars::before {
+  content: "★★★★★";
+  position: absolute;
+  inset: 0;
+  color: #ffc674;
+  clip-path: inset(0 14% 0 0);
+}
+.review-grid { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: .85rem; }
 .review-grid li {
   background: var(--paper);
   border: 1px solid #9b592b4d;
-  border-radius: 1rem;
-  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: .75rem;
+  padding: clamp(1.15rem, 3vw, 1.8rem);
 }
-.review-author { color: #5a453a; margin-bottom: 0; }
-.review-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
-
+.review-grid li > :last-child { margin-bottom: 0; }
+.review-author { display: flex; gap: .75rem; align-items: center; margin-bottom: .75rem; }
+.review-author small { display: block; color: #6b5144; }
+.review-initial {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: #f4dfcb;
+  color: #783a20;
+  font-weight: 700;
+}
+.review-detail { color: #6b5144; font-size: .9rem; }
+.review-detail span { color: #925513; letter-spacing: .1em; margin-right: .35rem; }
+@media (max-width: 700px) {
+  .reviews-layout { grid-template-columns: 1fr; }
+}
 @media (max-width: 570px) {
-  .review-grid { grid-template-columns: 1fr; }
   .bar nav { flex-wrap: wrap; }
   html { scroll-padding-top: 9rem; }
 }
